@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roast My Repo</title>
+  <meta name="description" content="Paste a public GitHub repo. Get a funny, rule-based roast and a score out of 10. No login, no API key.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span> No AI. No API key. Just rules and judgment.</p>
+      <h1>Roast My <span class="flame">Repo</span></h1>
+      <p class="lede">Paste a public GitHub repo. I read its commits, files and README, count the red flags, and give it a score out of 10.</p>
+    </header>
+
+    <form id="roast-form" class="roast-form" novalidate>
+      <label for="repo-input" class="sr-only">GitHub repo URL or owner/repo</label>
+      <div class="input-row">
+        <input id="repo-input" name="repo" type="text" placeholder="https://github.com/owner/repo" autocomplete="off" spellcheck="false" autocapitalize="off" inputmode="url" required>
+        <button id="submit-btn" type="submit">Roast it <span aria-hidden="true">🔥</span></button>
+      </div>
+      <p class="hint">Public repos only. No login, no key, no data saved.</p>
+      <div class="samples" aria-label="Example repos">
+        <span>Try:</span>
+        <button type="button" class="chip" data-repo="psf/requests">psf/requests</button>
+        <button type="button" class="chip" data-repo="pallets/flask">pallets/flask</button>
+        <button type="button" class="chip" data-repo="octocat/Spoon-Knife">octocat/Spoon-Knife</button>
+      </div>
+      <div id="recent" class="samples recent" aria-label="Recent roasts" hidden>
+        <span>Recent:</span>
+      </div>
+    </form>
+
+    <section id="error-box" class="error-box" role="alert" hidden></section>
+
+    <section id="loading" class="panel loading" aria-live="polite" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text">Finding the repo…</p>
+      <div class="loading-bar" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden></section>
+
+    <footer class="foot">
+      <p>Built for fun. The roast uses simple rules, not an AI service. Your repo is only read in your browser.</p>
+    </footer>
+  </main>
+
+  <script src="roast.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

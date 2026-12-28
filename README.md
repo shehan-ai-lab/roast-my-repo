@@ -4,6 +4,8 @@ Paste a public GitHub repo. The app reads its commits, file tree, README and a f
 large files. Simple rules then count the red flags and give the repo a score out of 10.
 No AI service, no API key, no login.
 
+**[Try it in your browser](https://shehan-ai-lab.github.io/roast-my-repo/)**
+
 ## Run it locally
 
 Open `index.html` in a browser, or serve the folder:
@@ -14,21 +16,6 @@ python3 -m http.server 8765
 
 Then open <http://127.0.0.1:8765>. You can also link a roast directly:
 `http://127.0.0.1:8765/?repo=psf/requests`.
-
-## Publish it (GitHub Pages)
-
-1. Create a new GitHub repo, for example `roast-my-repo`.
-2. Push the three files in this folder (`index.html`, `style.css`, `app.js`, `roast.js`):
-   ```sh
-   git init
-   git add index.html style.css app.js roast.js README.md
-   git commit -m "Add Roast My Repo"
-   git branch -M main
-   git remote add origin https://github.com/<you>/roast-my-repo.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Source: Deploy from a branch → main → / (root) → Save**.
-4. Open `https://<you>.github.io/roast-my-repo/`.
 
 ## How it works
 
